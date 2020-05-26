@@ -2,8 +2,8 @@
 <summary>숙박 전체 데이터 요청</summary>
 
 - 요청 : 
-    - Mock : GET http://15.164.34.6/api/mock/all
-    - Real : GET http://15.164.34.6/api/all
+    - Mock : GET http://15.164.35.235/api/mock/all
+    - Real : GET http://15.164.35.235/api/all
 
 - 응답
 
@@ -211,8 +211,8 @@
 <summary>필터링된 데이터</summary>
 
 - 요청 : 
-    - Mock : POST http://15.164.34.6/api/mock/filter
-    - Real : POST http://15.164.34.6/api/filter
+    - Mock : POST http://15.164.35.235/api/mock/filter
+    - Real : POST http://15.164.35.235/api/filter
     - 요청바디 
 ```
 {
