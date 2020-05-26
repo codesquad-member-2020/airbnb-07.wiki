@@ -216,12 +216,11 @@
     - 요청바디 
 ```
 {
-   "location" : "Seattle",
    "startDate":"2020-05-28",
    "endDate":"2020-05-30",
    "people":"5",
-   "min":"100000" or null,
-   "max":"200000" or null
+   "min":"100000",
+   "max" : "200000"
 }
 ```
 
