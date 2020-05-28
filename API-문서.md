@@ -234,12 +234,12 @@ GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
     ],
     "prices":[
       {
-         "total":"10",
-         "price":"20000"
+         "total":10,
+         "price":10000
       },
       {
-         "total":"10",
-         "price":"20000"
+         "total": 10,
+         "price": 20000
       }
    ]
 }
