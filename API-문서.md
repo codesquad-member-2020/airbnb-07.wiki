@@ -1,9 +1,39 @@
+## 로그인 API 
+
 <details markdown="1">
-<summary>숙박 전체 데이터 요청</summary>
+<summary>인터셉터 기능 구현 전 request에 넘어오는 사용자 이메일</summary>
+
+- guswns1659@gmail.com
+- 예시
+
+```
+GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
+```
+
+</details>
+
+<details markdown="1">
+<summary>인터셉터 기능 구현 후 로그인 성공하면 요청 시 넘어오는 쿠키 형식</summary>
+
+```
+{
+"userEmail" : "fdsafdsafdsfdsafdshflwem"
+}
+```
+
+
+</details>
+
+
+
+## 숙박 데이터 요청 (init, filter)
+
+<details markdown="1">
+<summary>숙박 초기 데이터 요청(30개, "prices"도 포함)</summary>
 
 - 요청 : 
-    - Mock : GET http://15.164.35.235/api/mock/all
-    - Real : GET http://15.164.35.235/api/all
+    - Mock : GET http://15.164.35.235/api/mock/init
+    - Real : GET http://15.164.35.235/api/init
 
 - 응답
 
@@ -201,7 +231,17 @@
                 }
             ]
         }
-    ]
+    ],
+    "prices":[
+      {
+         "total":"10",
+         "price":"20000"
+      },
+      {
+         "total":"10",
+         "price":"20000"
+      }
+   ]
 }
 ```
 
@@ -269,36 +309,114 @@
             }
          ]
       }
-   ],
-   "prices":[
-      {
-         "total":"10",
-         "price":"20000"
-      },
-      {
-         "total":"10",
-         "price":"20000"
-      }
    ]
 }
 ```
 
 </details>
 
+## 예약 관련 API
+
 
 <details markdown="1">
-<summary>예약 삭제 (아직 미정)</summary>
+<summary>예약 하기</summary>
 
 - 요청 : 
-    - Mock : DELETE http://15.164.35.235/api/mock/{id}
-    - Real : DELETE http://15.164.35.235/api/{id}
+    - Mock : POST http://15.164.35.235/api/mock/{accommodationId}/guswns1659@gmail.com
+    - Real : POST http://15.164.35.235/api/{accommodationId}
+    - 요청바디 
+```
+{
+   "startDate":"2020-03-05",
+   "endDate":"2020-03-10",
+   "people":"5",
+   "totalPrice":"100000"
+}
+```
+
+- 응답데이터 
+```
+{
+   "status":"200" or "202",
+   "message":"예약에 성공했습니다."
+}
+```
 
 
 </details>
 
-## 로그인 성공 후 요청 시 넘어오는 쿠키 형식 
+
+<details markdown="1">
+<summary>예약 정보 조회</summary>
+
+- 요청 : 
+    - Mock : GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
+    - Real : GET http://15.164.35.235/api/reservationInfo
+- 응답 : 
+
 ```
 {
-"userEmail" : "fdsafdsafdsfdsafdshflwem"
+   "status":"200",
+   "allData":[
+      {
+         "accommodationId":1,
+         "hotelName":"Stylish Queen Anne Apartment",
+         "urls":[
+            {
+               "id":1,
+               "url":"https://a1.muscache.com/ac/pictures/67560560/cfe47d69_original.jpg?interpolation=lanczos-none&size=large_cover&output-format=jpg&output-quality=70"
+            }
+         ],
+         "reservations":[
+            {
+               "reservationId":"1",
+               "startDate":"2020-05-03",
+               "endDate":"2020-05-07",
+               "people":"5",
+               "totalPrice":"30000"
+            }
+         ]
+      },
+      {
+         "accommodationId":2,
+         "hotelName":"Anne Apartment",
+         "urls":[
+            {
+               "id":2,
+               "url":"https://a1.muscache.com/ac/pictures/67560560/cfe47d69_original.jpg?interpolation=lanczos-none&size=large_cover&output-format=jpg&output-quality=70"
+            }
+         ],
+         "reservations":[
+            {
+               "reservationId":"2",
+               "startDate":"2020-05-03",
+               "endDate":"2020-05-07",
+               "people":"7",
+               "totalPrice":"650000"
+            }
+         ]
+      }
+   ]
 }
 ```
+
+
+</details>
+
+<details markdown="1">
+<summary>예약 취소 요청</summary>
+
+- 요청 : 
+    - Mock : DELETE http://15.164.35.235/api/mock/{accommodationId}/{reservationId}/guswns1659@gmail.com
+    - Real : DELETE http://15.164.35.235/api/{accommodationId}/{reservationId}
+
+- 응답 : 
+
+```
+{
+   "status":"200" or "202",
+   "message":"예약 취소에 성공했습니다."
+}
+```
+</details>
+
