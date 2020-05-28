@@ -285,3 +285,20 @@
 
 </details>
 
+
+<details markdown="1">
+<summary>예약 삭제 (아직 미정)</summary>
+
+- 요청 : 
+    - Mock : DELETE http://15.164.35.235/api/mock/{id}
+    - Real : DELETE http://15.164.35.235/api/{id}
+
+
+</details>
+
+## 로그인 성공 후 요청 시 넘어오는 쿠키 형식 
+```
+{
+"userEmail" : "fdsafdsafdsfdsafdshflwem"
+}
+```
