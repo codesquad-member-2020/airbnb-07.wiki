@@ -356,47 +356,43 @@ GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
 
 ```
 {
-   "status":"200",
-   "allData":[
-      {
-         "accommodationId":1,
-         "hotelName":"Stylish Queen Anne Apartment",
-         "urls":[
-            {
-               "id":1,
-               "url":"https://a1.muscache.com/ac/pictures/67560560/cfe47d69_original.jpg?interpolation=lanczos-none&size=large_cover&output-format=jpg&output-quality=70"
+    "status": "200",
+    "allData": [
+        {
+            "accommodationId": 2,
+            "hotelName": "Bright & Airy Queen Anne Apartment",
+            "urls": [
+                {
+                    "id": 2,
+                    "url": "https://a0.muscache.com/ac/pictures/14409893/f8e3ed8d_original.jpg?interpolation=lanczos-none&size=large_cover&output-format=jpg&output-quality=70"
+                }
+            ],
+            "reservation": {
+                "id": 2,
+                "startDate": "2020-06-01",
+                "endDate": "2020-06-03",
+                "people": 5,
+                "totalPrice": 100000
             }
-         ],
-         "reservations":[
-            {
-               "reservationId":"1",
-               "startDate":"2020-05-03",
-               "endDate":"2020-05-07",
-               "people":"5",
-               "totalPrice":"30000"
+        },
+        {
+            "accommodationId": 1,
+            "hotelName": "Stylish Queen Anne Apartment",
+            "urls": [
+                {
+                    "id": 1,
+                    "url": "https://a1.muscache.com/ac/pictures/67560560/cfe47d69_original.jpg?interpolation=lanczos-none&size=large_cover&output-format=jpg&output-quality=70"
+                }
+            ],
+            "reservation": {
+                "id": 3,
+                "startDate": "2020-06-01",
+                "endDate": "2020-06-03",
+                "people": 5,
+                "totalPrice": 100000
             }
-         ]
-      },
-      {
-         "accommodationId":2,
-         "hotelName":"Anne Apartment",
-         "urls":[
-            {
-               "id":2,
-               "url":"https://a1.muscache.com/ac/pictures/67560560/cfe47d69_original.jpg?interpolation=lanczos-none&size=large_cover&output-format=jpg&output-quality=70"
-            }
-         ],
-         "reservations":[
-            {
-               "reservationId":"2",
-               "startDate":"2020-05-03",
-               "endDate":"2020-05-07",
-               "people":"7",
-               "totalPrice":"650000"
-            }
-         ]
-      }
-   ]
+        }
+    ]
 }
 ```
 
