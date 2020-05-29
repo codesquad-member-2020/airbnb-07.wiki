@@ -329,8 +329,8 @@ GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
 {
    "startDate":"2020-03-05",
    "endDate":"2020-03-10",
-   "people":"5",
-   "totalPrice":"100000"
+   "people":5,
+   "totalPrice":100000
 }
 ```
 
