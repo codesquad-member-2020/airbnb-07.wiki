@@ -1,3 +1,12 @@
+## API 용어 설명 
+
+
+| 용어 | 예시 |
+| -------- | -------- | 
+| 도시 종류  | Seattle, Boston, NewYork |
+
+
+
 ## 로그인 API 
 
 <details markdown="1">
@@ -13,11 +22,11 @@ GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
 </details>
 
 <details markdown="1">
-<summary>인터셉터 기능 구현 후 로그인 성공하면 요청 시 넘어오는 쿠키 형식</summary>
+<summary>인터셉터 기능 구현 후 로그인 성공하면 예약 API 요청 시 헤더에 필요한 token 양식</summary>
 
 ```
 {
-"userEmail" : "fdsafdsafdsfdsafdshflwem"
+"Authorization" : "fdsafdsafdsfdsafdshflwem"
 }
 ```
 
@@ -32,7 +41,7 @@ GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
 <summary>숙박 초기 데이터 요청(30개, "prices"도 포함)</summary>
 
 - 요청 : 
-    - Mock : GET http://15.164.35.235/api/mock/init
+    - Mock : GET http://15.164.35.235/api/mock/authorization/init
     - Real : GET http://15.164.35.235/api/init
 
 - 응답
@@ -251,11 +260,12 @@ GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
 <summary>필터링된 데이터</summary>
 
 - 요청 : 
-    - Mock : POST http://15.164.35.235/api/mock/filter
+    - Mock : POST http://15.164.35.235/api/mock/authorization/filter
     - Real : POST http://15.164.35.235/api/filter
     - 요청바디 
 ```
 {
+   "location" : "Seattle",
    "startDate":"2020-05-28",
    "endDate":"2020-05-30",
    "people":5,
@@ -322,8 +332,8 @@ GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
 <summary>예약 하기</summary>
 
 - 요청 : 
-    - Mock : POST http://15.164.35.235/api/mock/{accommodationId}/guswns1659@gmail.com
-    - Real : POST http://15.164.35.235/api/{accommodationId}
+    - Mock : POST http://15.164.35.235/api/mock/authorization/{accommodationId}/guswns1659@gmail.com
+    - Real : POST http://15.164.35.235/api/authorization/{accommodationId}
     - 요청바디 
 ```
 {
@@ -334,13 +344,21 @@ GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
 }
 ```
 
-- 응답데이터 
+- 예약 성공 응답데이터
 ```
 {
-   "status":"200" or "202",
+   "status": "202",
    "message":"예약에 성공했습니다."
 }
 ```
+
+- 예약 성공 응답데이터
+```
+{
+   "status": "202",
+   "message":"예약에 실패했습니다." or "해당 날짜엔 이미 예약이 있습니다."
+}
+``` 
 
 
 </details>
@@ -350,8 +368,8 @@ GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
 <summary>예약 정보 조회</summary>
 
 - 요청 : 
-    - Mock : GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
-    - Real : GET http://15.164.35.235/api/reservationInfo
+    - Mock : GET http://15.164.35.235/api/mock/authorization/reservationInfo/guswns1659@gmail.com
+    - Real : GET http://15.164.35.235/api/authorization/reservationInfo
 - 응답 : 
 
 ```
@@ -403,8 +421,8 @@ GET http://15.164.35.235/api/mock/reservationInfo/guswns1659@gmail.com
 <summary>예약 취소 요청</summary>
 
 - 요청 : 
-    - Mock : DELETE http://15.164.35.235/api/mock/{accommodationId}/{reservationId}/guswns1659@gmail.com
-    - Real : DELETE http://15.164.35.235/api/{accommodationId}/{reservationId}
+    - Mock : DELETE http://15.164.35.235/api/mock/authorization/{accommodationId}/{reservationId}/guswns1659@gmail.com
+    - Real : DELETE http://15.164.35.235/api/authorization/{accommodationId}/{reservationId}
 
 - 응답 : 
 
